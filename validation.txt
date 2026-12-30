@@ -1,0 +1,56 @@
+Earlier run summary. Per-series entries omitted. The exception in the legacy negative control is expected.
+CastLens v4 | End-to-end replay, private run
+.101 rewound 0 1 completed games, excluded 1 rows
+101 rewound 0 1 completed games, excluded 1 rows
+101 rewound 0 1 completed games, excluded 1 rows
+101 rewound 0 1 completed games, excluded 1 rows
+101 rewound 0 1 completed games, excluded 1 rows
+101 rewound 0 1 completed games, excluded 1 rows
+101 rewound 2 1 completed games, excluded 1 rows
+.
+----------------------------------------------------------------------
+Ran 2 tests in 0.110s
+
+OK
+PASS IntelliJ Diff | 2058 rows | no differences
+IntelliJ PSI | Kotlin syntax OK | risky negative-only selection calls = 0
+Replayed metrics match
+PASS default, overlap, opponents
+PASS sample, phase, shift, sector
+PASS zero, review pair, unchecked default, literal download, note isolation
+PASS malformed file rejected
+PASS local import
+PASS phase invariants, row-sector visits and agent-rounds [18522, 7123]
+PASS replay totals and negative case
+PASS external benchmark, both cohort filters
+PASS twenty responsive view checks, no browser exceptions
+PASS synthetic reviewer assignment 1
+PASS synthetic reviewer assignment 2
+PASS synthetic reviewer assignment 3
+PASS synthetic reviewer assignment 4
+EXIT 0
+
+Accessibility | axe-core 4.14.1, WCAG 2 A/AA and 2.1 A/AA tags
+View, passing rules, incomplete items, violations
+scout [22, [], []]
+review [24, [], []]
+proof [22, [], []]
+impact [19, [], []]
+replay [20, [], []]
+scout [22, [], []]
+brief [6, [], []]
+setup [12, [], []]
+
+Deliberately changed file, then restored file
+FAIL first differing row 1093
+Altered row exit code 1
+PASS IntelliJ Diff | 2058 rows | no differences
+
+Custom IntelliJ PSI test | previous selector fails by design, revised selector passes
+IntelliJ PSI | Kotlin syntax OK | risky negative-only selection calls = 1
+Exception in thread "main" java.lang.IllegalStateException: A negative-only selection can return an empty round
+	at InspectKt.main(Inspect.kt:28)
+IntelliJ PSI | Kotlin syntax OK | risky negative-only selection calls = 0
+
+Same-game selector comparison | 343 groups, 325 original pairs, 291 revised pairs, 34 withdrawn.
+

@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CastLens v4 • Tactical review</title>
+<style>
+*{box-sizing:border-box}body{--ink:#101f2b;--mut:#546575;--green:#007260;--lime:#beff77;--line:#d1dcd9;margin:0;background:#eff3f2;color:var(--ink);font:16px/1.4 Inter,Arial,sans-serif}
+header,.row,nav,.split,.tools,.track,.top{display:flex;align-items:center;gap:12px}header,.split,.top{justify-content:space-between}
+header{padding:13px max(4vw,calc((100vw - 1216px)/2));background:var(--ink);color:white}header strong{font-size:25px;letter-spacing:-1px}header em{font-style:normal;color:var(--lime)}header span{font-size:13px;color:#c0d2dc}header button{background:#243b4b;border:1px solid #486072;color:white}
+main{width:92%;max-width:1216px;margin:20px auto}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.15px}h2{font-size:23px;letter-spacing:-.55px}h3{font-size:18px}
+small,label,.over{display:block;font:700 12px/1.45 'DejaVu Sans Mono',monospace;letter-spacing:1.05px;text-transform:uppercase}small,.over{color:var(--green)}button,select,textarea,input{font:inherit;color:inherit}button,select,.btn{background:white;border:1px solid #bccbc8;border-radius:9px;padding:10px 15px;font-weight:600;cursor:pointer}button:hover,.btn:hover{border-color:#008b73;box-shadow:0 0 0 2px #31af943d}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff8c32;outline-offset:2px}
+nav{gap:4px;padding:4px;background:#dce6e4;border-radius:12px}nav button{background:none;border:none;color:#4a5b65}nav button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 2px 3px #0a222619}
+.tools{margin:16px 0;gap:12px;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr}.tools label{color:var(--mut)}select{width:100%;margin-top:4px;padding:10px;font:600 16px Arial;letter-spacing:0;text-transform:none}
+section{display:grid;grid-template-columns:1fr 1.04fr;gap:16px}.panel,.dark{padding:22px;border-radius:18px;border:1px solid var(--line);background:white}.dark{background:#102331;color:#fff;border-color:#102331}.dark small{color:var(--lime)}.dark .mut{color:#b6ccd7}.mut{font-size:14px;color:var(--mut)}.pill{border-radius:20px;padding:5px 11px;font-size:13px;font-weight:bold;background:#e2f5ec;color:#006854}.dark .pill{background:#29404f;color:#d5e6ef}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:15px 0}#grid button{position:relative;min-height:88px;line-height:1.1;border:2px solid transparent;display:grid;place-content:center;background:#1b3446;color:#b7ccd5;border-radius:10px}#grid button b{font-size:28px;letter-spacing:-.8px}#grid button i{position:absolute;top:8px;left:10px;font:700 14px monospace}#grid button span{font-size:13px;font-weight:500;margin-top:4px}#grid button[data-c="1"]{background:#1a565c;color:white}#grid button[data-c="2"]{background:#248079;color:white}#grid button[data-c="3"]{background:#63d4b1;color:#092b2c}#grid button[data-c="4"]{background:var(--lime);color:#122d25}#grid button[aria-pressed=true]{border-color:white;box-shadow:0 0 0 2px #fff;z-index:1}
+#heatFoot{border-top:1px solid #38505c;padding-top:12px;margin-top:13px}.lead{font-size:30px;line-height:1.14;letter-spacing:-1px;margin:9px 0}.desc{font-size:16px;line-height:1.45;color:#344b56}.track{margin-top:10px;font-size:14px;font-weight:bold;gap:10px}.track span{width:117px}.track b{width:95px;text-align:right}.track div{flex:1;height:9px;background:#e7efef;border-radius:6px}.track i{display:block;height:100%;background:#068673;border-radius:6px}.track:last-child i{background:#636c9e}
+.note{background:#fff3df;border-left:4px solid #ecab4c;padding:12px 14px;margin-top:14px;font-size:15px;color:#613c13;border-radius:0 10px 10px 0}.cta{background:var(--ink);color:#fff;border-color:var(--ink)}.bottom{margin-top:14px;gap:10px}.body{display:flex;flex-direction:column;gap:4px}.body .bottom{margin-top:auto;padding-top:14px}.key{padding:4px 8px;border-radius:6px;background:#dff6eb;color:#006153;font:bold 14px monospace}
+footer{font-size:13px;color:var(--mut);margin-top:15px}footer a{color:inherit}details{margin-top:15px}summary{cursor:pointer;font-weight:600}summary+p,article p{margin-top:8px}
+dialog{border:none;border-radius:18px;max-width:min(700px,95vw);max-height:90vh;color:var(--ink);padding:28px}dialog::backdrop{background:#0e1f2fc9}pre{white-space:pre-wrap;font:15px/1.52 'DejaVu Sans Mono',monospace}
+article .row{align-items:start;margin-top:18px}article .row b{font-size:24px;min-width:60px}textarea{border-radius:8px;padding:10px;width:100%;height:85px}article label,article h3{margin-top:15px}article input[type=checkbox]{width:18px;height:18px}article label.check{font:inherit;display:flex;gap:8px;text-transform:none;letter-spacing:0}.big{font-size:40px;letter-spacing:-1.4px}.card{border-top:1px solid var(--line);padding:12px 0;margin-top:8px}.dark .card{border-color:#395763}.dark .card b{color:var(--lime)}.under{color:#acc6d6}#status{color:#983b14}button:disabled{opacity:.5;cursor:default}
+@media(max-width:920px){section{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}header span{display:none}}
+@media(max-width:560px){.panel,.dark{padding:14px}header{flex-wrap:wrap}nav{width:100%;display:grid;grid-template-columns:auto auto auto auto}nav button{padding:9px 4px!important;font-size:13px!important}button,nav button,select{padding:10px 8px;font-size:14px}.row,.split{flex-wrap:wrap}#grid button b{font-size:21px}#grid button i{font-size:11px;top:5px;left:6px}.lead{font-size:24px}.track span{width:87px}.track b{width:77px}header strong{font-size:21px}h1{font-size:27px}header .row{gap:6px}small,label{font-size:11px}article .row b{font-size:20px}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.choice{background:#e1eee9;display:flex;gap:5px;padding:5px;border-radius:11px;margin:14px 0}
+.choice button{flex:1;padding:9px 5px;background:transparent;font-size:14px;border:0}
+.choice button[aria-pressed=true]{background:#0c594e;color:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stats div{padding:14px;border:1px solid #496878;border-radius:12px}
+.stats strong{display:block;font-size:32px;color:var(--lime)}
+.impactbar{font-size:15px;color:#294354;margin:12px 0}.rail{width:100%;height:11px;border-radius:12px;background:#e6eae9;margin:5px 0 0}.rail i{display:block;border-radius:12px;height:100%;background:#087565}
+#notes{height:65px}.card{padding:9px 0}.card p{margin-top:5px}
+@media(max-width:1150px){.top{flex-wrap:wrap}}
+@media(max-width:580px){nav{display:flex;flex-wrap:wrap}nav button{flex:1}.stats{grid-template-columns:1fr}.choice{flex-wrap:wrap}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools select{max-width:100%}.track span{min-width:0;overflow-wrap:anywhere}.dark,.panel,section,article{min-width:0;overflow-wrap:anywhere}.track{gap:4px}header{gap:6px}.choice button{font-size:12px}#file{max-width:100%}h2.lead{overflow-wrap:anywhere}nav{gap:3px}}
+</style></head>
+<body><header><div class="row"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#beff77" stroke-width="3" stroke-dasharray="16 5"/><circle cx="16" cy="16" r="5" fill="#beff77"/></svg><strong>Cast<em>Lens</em></strong><span> / &nbsp; VALORANT &nbsp; + &nbsp; GAME CHANGERS</span></div><div class="row"><span id="mode">GRID • GC NA 2026</span><button id="importBtn">Local data</button><button id="brief">Brief ↗</button></div></header>
+<main><div class="top"><div><small id="eyebrow"></small><h1>Which setup needs review?</h1></div><nav aria-label="Views"><button id="scout">Scout</button><button id="review">Review</button><button id="proof">Evidence</button><button id="replay">Replay</button><button id="impact">Impact</button></nav></div>
+<div class="tools"><label>Team<select id="team"></select></label><label>Map · Utility<select id="map"></select></label><label>Phase<select id="phase"><option value="P">Pre-round</option><option value="L">Live round</option><option value="*">All phases</option></select></label><label>Sample<select id="range"></select></label></div>
+<div id="announce" role="status" class="sr"></div><section id="view"></section><footer id="source"></footer>
+<details><summary>How to read the grid and reproduce these results</summary><p>A pair requires a verified cast and a different round with a cast elsewhere in the same game and no observed cast from the selected sector. A round with an unresolved cast cannot qualify. Each cell shows rounds with at least one verified cast from that sector, divided by all eligible rounds. A round can count in several sectors. No recorded cast does not establish absence. Columns follow increasing map X and rows follow decreasing Y, split into equal thirds using GRID bounds. These are abstract sectors, unrelated to in-game site names. Verify placement in video.</p>
+<p>Local analysis uses completed games, the selected agent on the roster, and exact event, game, series, player and ability joins with quality OK. The phase changes at the end of freeze time. The latest game is a retrospective check. Match selection and patch differences can change rates. Use the included Python and Kotlin tools to rebuild or expand these examples.</p>
+<p>Match data provided by GRID. Event feeds © GRID eSports GmbH and Riot Games, Inc. Supplements and indexes © 2026 Cloud9 Esports, Inc. VALORANT is a trademark of Riot Games, Inc. This project is not endorsed by Riot Games. <a href="https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md">Data terms</a>.</p></details>
+</main><dialog id="pop"><div class="split"><h2 id="title"></h2><button id="closeBtn">Close</button></div><div id="inside"></div></dialog>
+<script>
+const embedded=`Cloud9 GC	lotus	defender	vyse	shear	2972877	12.11	P	9	7	6	0	0,2,2,0,1,1,0,0,0	0/14/6,16/14/6,19/14/6,0/14/6,15/14/6,14/15/5,0/14/6,0/14/6,0/14/6	0,2,2,0,1,2,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972877	12.11	L	9	2	2	0	0,1,1,0,0,0,0,0,0	0/17/2,17/18/3,18/17/2,0/17/2,0/17/2,0/17/2,0/17/2,0/17/2,0/17/2	0,1,1,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972877	12.11	*	9	9	8	0	0,3,3,0,1,1,0,0,0	0/14/6,16/14/6,18/14/6,0/14/6,15/14/6,14/15/5,0/14/6,0/14/6,0/14/6	0,3,3,0,1,2,0,0,0
+FlyQuest Red	haven	defender	killjoy	alarmbot	2972883	12.11	P	12	13	11	0	0,0,0,1,11,0,0,0,0	0/1/5,0/1/5,0/1/5,9/1/5,1/0/0,0/1/5,0/1/5,0/1/5,0/1/5	0,0,0,1,12,0,0,0,0
+FlyQuest Red	haven	defender	killjoy	alarmbot	2972883	12.11	L	12	0	0	0	0,0,0,0,0,0,0,0,0	0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0	0,0,0,0,0,0,0,0,0
+FlyQuest Red	haven	defender	killjoy	alarmbot	2972883	12.11	*	12	13	11	0	0,0,0,1,11,0,0,0,0	0/1/5,0/1/5,0/1/5,9/1/5,1/0/0,0/1/5,0/1/5,0/1/5,0/1/5	0,0,0,1,12,0,0,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972883	12.11	P	10	17	10	0	0,0,0,7,5,2,0,0,0	0/13/4,0/13/4,0/13/4,13/17/5,14/13/4,18/13/4,0/13/4,0/13/4,0/13/4	0,0,0,10,5,2,0,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972883	12.11	L	10	4	4	0	0,0,0,2,2,0,0,0,0	0/17/4,0/17/4,0/17/4,17/20/5,20/17/4,0/17/4,0/17/4,0/17/4,0/17/4	0,0,0,2,2,0,0,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972883	12.11	*	10	21	10	0	0,0,0,8,7,2,0,0,0	0/13/4,0/13/4,0/13/4,13/18/6,14/13/4,18/13/4,0/13/4,0/13/4,0/13/4	0,0,0,12,7,2,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972893	13.01	P	11	9	9	0	0,0,2,0,6,0,0,1,0	0/14/3,0/14/3,14/15/5,0/14/3,15/14/3,0/14/3,0/14/3,16/14/3,0/14/3	0,0,2,0,6,0,0,1,0
+Cloud9 GC	lotus	defender	vyse	shear	2972893	13.01	L	11	1	1	0	0,1,0,0,0,0,0,0,0	0/21/2,21/0/0,0/21/2,0/21/2,0/21/2,0/21/2,0/21/2,0/21/2,0/21/2	0,1,0,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972893	13.01	*	11	10	10	0	0,1,2,0,6,0,0,1,0	0/14/3,21/14/3,14/15/5,0/14/3,15/14/3,0/14/3,0/14/3,16/14/3,0/14/3	0,1,2,0,6,0,0,1,0
+Cloud9 GC	lotus	defender	vyse	shear	2972904	13.02	P	8	7	6	0	0,0,1,0,2,0,0,3,0	0/15/8,0/15/8,16/15/8,0/15/8,19/15/8,0/15/8,0/15/8,15/16/3,0/15/8	0,0,1,0,2,0,0,4,0
+Cloud9 GC	lotus	defender	vyse	shear	2972904	13.02	L	8	0	0	0	0,0,0,0,0,0,0,0,0	0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0	0,0,0,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972904	13.02	*	8	7	6	0	0,0,1,0,2,0,0,3,0	0/15/8,0/15/8,16/15/8,0/15/8,19/15/8,0/15/8,0/15/8,15/16/3,0/15/8	0,0,1,0,2,0,0,4,0
+Revitalize GC	haven	defender	cypher	trapwire	2972913	13.02	P	12	17	10	0	0,0,0,10,0,0,0,1,0	0/1/4,0/1/4,0/1/4,1/0/0,0/1/4,0/1/4,0/1/4,8/1/4,0/1/4	0,0,0,16,0,0,0,1,0
+Revitalize GC	haven	defender	cypher	trapwire	2972913	13.02	L	12	4	3	0	0,0,0,2,0,1,0,0,0	0/3/6,0/3/6,0/3/6,7/3/6,0/3/6,3/7/4,0/3/6,0/3/6,0/3/6	0,0,0,2,0,2,0,0,0
+Revitalize GC	haven	defender	cypher	trapwire	2972913	13.02	*	12	21	11	0	0,0,0,10,0,1,0,1,0	0/1/4,0/1/4,0/1/4,1/3/6,0/1/4,3/1/4,0/1/4,8/1/4,0/1/4	0,0,0,18,0,2,0,1,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972913	13.02	P	7	10	7	0	0,0,0,7,2,0,0,0,0	0/13/4,0/13/4,0/13/4,13/0/0,16/13/4,0/13/4,0/13/4,0/13/4,0/13/4	0,0,0,8,2,0,0,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972913	13.02	L	7	3	2	0	0,0,0,2,1,0,0,0,0	0/18/4,0/18/4,0/18/4,18/0/0,19/18/4,0/18/4,0/18/4,0/18/4,0/18/4	0,0,0,2,1,0,0,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972913	13.02	*	7	13	7	0	0,0,0,7,3,0,0,0,0	0/13/4,0/13/4,0/13/4,13/0/0,16/13/4,0/13/4,0/13/4,0/13/4,0/13/4	0,0,0,10,3,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972913	13.02	P	12	11	10	0	0,1,0,0,8,1,0,0,0	0/1/6,5/1/6,0/1/6,0/1/6,3/1/6,1/3/5,0/1/6,0/1/6,0/1/6	0,2,0,0,8,1,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972913	13.02	L	12	0	0	0	0,0,0,0,0,0,0,0,0	0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0	0,0,0,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972913	13.02	*	12	11	10	0	0,1,0,0,8,1,0,0,0	0/1/6,5/1/6,0/1/6,0/1/6,3/1/6,1/3/5,0/1/6,0/1/6,0/1/6	0,2,0,0,8,1,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972924	13.02	P	7	8	6	0	0,2,0,0,2,1,0,2,0	0/14/6,14/15/8,0/14/6,0/14/6,17/14/6,14/15/8,0/14/6,15/14/6,0/14/6	0,2,0,0,2,2,0,2,0
+Cloud9 GC	lotus	defender	vyse	shear	2972924	13.02	L	7	0	0	0	0,0,0,0,0,0,0,0,0	0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0	0,0,0,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972924	13.02	*	7	8	6	0	0,2,0,0,2,1,0,2,0	0/14/6,14/15/8,0/14/6,0/14/6,17/14/6,14/15/8,0/14/6,15/14/6,0/14/6	0,2,0,0,2,2,0,2,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972924	13.02	P	9	15	8	0	0,0,0,8,2,0,2,0,0	0/13/4,0/13/4,0/13/4,13/0/0,17/13/4,0/13/4,16/13/4,0/13/4,0/13/4	0,0,0,11,2,0,2,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972924	13.02	L	9	3	3	0	0,0,0,2,1,0,0,0,0	0/17/4,0/17/4,0/17/4,17/18/5,18/17/4,0/17/4,0/17/4,0/17/4,0/17/4	0,0,0,2,1,0,0,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972924	13.02	*	9	18	8	0	0,0,0,8,3,0,2,0,0	0/13/4,0/13/4,0/13/4,13/0/0,17/13/4,0/13/4,16/13/4,0/13/4,0/13/4	0,0,0,13,3,0,2,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972926	13.02	P	12	11	11	0	0,4,2,0,2,1,0,2,0	0/13/6,15/13/6,17/13/6,0/13/6,14/13/6,13/14/5,0/13/6,20/13/6,0/13/6	0,4,2,0,2,1,0,2,0
+Cloud9 GC	lotus	defender	vyse	shear	2972926	13.02	L	12	0	0	0	0,0,0,0,0,0,0,0,0	0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0	0,0,0,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972926	13.02	*	12	11	11	0	0,4,2,0,2,1,0,2,0	0/13/6,15/13/6,17/13/6,0/13/6,14/13/6,13/14/5,0/13/6,20/13/6,0/13/6	0,4,2,0,2,1,0,2,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972931	13.04	P	12	16	9	0	0,0,0,8,2,0,1,0,0	0/1/4,0/1/4,0/1/4,1/4/5,2/1/4,0/1/4,5/1/4,0/1/4,0/1/4	0,0,0,13,2,0,1,0,0
+Cloud9 GC	haven	defender	cypher	trapwire	2972931	13.04	L	12	5	4	0	0,0,0,2,2,0,0,0,1	0/1/9,0/1/9,0/1/9,4/1/9,4/1/9,0/1/9,0/1/9,0/1/9,1/4/4	0,0,0,2,2,0,0,0,1
+Cloud9 GC	haven	defender	cypher	trapwire	2972931	13.04	*	12	21	9	0	0,0,0,9,3,0,1,0,1	0/1/4,0/1/4,0/1/4,1/0/0,2/1/4,0/1/4,5/1/4,0/1/4,1/2/5	0,0,0,15,4,0,1,0,1
+SwimTrek Blue	haven	defender	cypher	trapwire	2972931	13.04	P	7	13	7	0	0,0,0,5,1,0,1,1,0	0/13/4,0/13/4,0/13/4,13/14/8,19/13/4,0/13/4,18/13/4,14/13/4,0/13/4	0,0,0,7,3,0,1,2,0
+SwimTrek Blue	haven	defender	cypher	trapwire	2972931	13.04	L	7	1	1	0	0,0,0,1,0,0,0,0,0	0/17/4,0/17/4,0/17/4,17/0/0,0/17/4,0/17/4,0/17/4,0/17/4,0/17/4	0,0,0,1,0,0,0,0,0
+SwimTrek Blue	haven	defender	cypher	trapwire	2972931	13.04	*	7	14	7	0	0,0,0,5,1,0,1,1,0	0/13/4,0/13/4,0/13/4,13/14/8,19/13/4,0/13/4,18/13/4,14/13/4,0/13/4	0,0,0,8,3,0,1,2,0
+Cloud9 GC	lotus	defender	vyse	shear	2972936	13.05	P	12	13	11	0	0,0,1,0,4,0,0,8,0	0/1/8,0/1/8,6/1/8,0/1/8,3/1/8,0/1/8,0/1/8,1/3/5,0/1/8	0,0,1,0,4,0,0,8,0
+Cloud9 GC	lotus	defender	vyse	shear	2972936	13.05	L	12	0	0	0	0,0,0,0,0,0,0,0,0	0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0,0/0/0	0,0,0,0,0,0,0,0,0
+Cloud9 GC	lotus	defender	vyse	shear	2972936	13.05	*	12	13	11	0	0,0,1,0,4,0,0,8,0	0/1/8,0/1/8,6/1/8,0/1/8,3/1/8,0/1/8,0/1/8,1/3/5,0/1/8	0,0,1,0,4,0,0,8,0`;
+const $=id=>document.getElementById(id),cells='A1 B1 C1 A2 B2 C2 A3 B3 C3'.split(' '),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cap=s=>s[0].toUpperCase()+s.slice(1),pct=(a,b)=>Math.round(100*a/b)+'%',sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),unique=a=>[...new Set(a)];
+function parse(s){
+ let keys=new Set();
+ return s.trim().split(/\r?\n/).map(line=>{
+ let [team,map,side,agent,skill,id,patch,phase,n,casts,located,lost,counts,clips,hist,...rest]=line.split('\t');
+ let raw=hist?.split(',').map(Number), c=counts?.split(',').map(Number),q=clips?.split(',').map(x=>x.split('/').map(Number)),k=[team,map,side,skill,id,phase].join('|');
+ if(rest.length||!team||!map||!agent||!skill||!['attacker','defender'].includes(side)||!/^\d+$/.test(id)||!['P','L','*'].includes(phase)||!patch||keys.has(k)||raw?.length!==9||sum(raw,x=>x)!==+casts||c?.length!==9||c.some((v,i)=>v>raw[i])||q?.length!==9||q.some(x=>x.length!==3||x[2]>9||!!x[1]!==!!x[2]||x[0]>0&&x[0]===x[1])||![n,casts,located,lost,...raw,...c,...q.flat()].every(x=>/^\d+$/.test(x)&&+x<100000)||+n<1||+located>+n||+located>+casts||c.some(x=>x>+located)||sum(c,x=>x)>+casts||sum(c,x=>x)<+located||c.some((x,i)=>(x===0&&q[i][0])||(x===+n&&q[i][1])||(q[i][2]&&(q[i][2]===i+1||!c[q[i][2]-1]))))throw Error('Invalid or duplicate summary. Load the TSV from Summarize.kt.');
+ keys.add(k);return {team,map,side,agent,skill,id,patch,phase,n:+n,casts:+casts,located:+located,lost:+lost,c,q,raw,combo:cap(map)+' · '+cap(skill)+' · '+(side==='defender'?'DEF':'ATK')}
+ }).sort((a,b)=>+a.id- +b.id)
+}
+const impact={"NA": {"cold": 114, "history": 650, "latest": 642, "center": 414, "peers": 574, "peerFallback": 7, "ties": 5, "samples": 108, "rounds": 1123, "pairs": 89, "firstTwo": 25, "ends": 37, "sequential": 361, "direct": 178, "equal": 25, "abstained": 19, "median": 3, "observations": 4550, "located": 5433, "lost": 0}, "VCT": {"cold": 49, "history": 193, "latest": 195, "center": 133, "peers": 163, "peerFallback": 12, "ties": 1, "samples": 35, "rounds": 379, "pairs": 33, "firstTwo": 7, "ends": 14, "sequential": 125, "direct": 66, "equal": 7, "abstained": 2, "median": 3, "observations": 1794, "located": 2164, "lost": 0}, "combined": {"abstained": 21, "center": 547, "cold": 163, "direct": 244, "ends": 51, "equal": 32, "firstTwo": 32, "history": 843, "latest": 837, "located": 7597, "lost": 0, "observations": 6344, "pairs": 122, "peerFallback": 19, "peers": 737, "rounds": 1502, "samples": 143, "sequential": 486, "ties": 6}}; let cohort='combined'; let data=parse(embedded),tab='scout',idx=-1,local=false,current,notes=new Map();
+function options(id,values,prefer){let el=$(id);el.replaceChildren(...values.map(x=>new Option(x,x)));if(values.includes(prefer))el.value=prefer}
+function setup(){options('team',unique(data.map(x=>x.team)),'Cloud9 GC');changeTeam()}
+function changeTeam(){options('map',unique(data.filter(x=>x.team===$('team').value).map(x=>x.combo)),'Haven · Trapwire · DEF');changeMap()}
+function changeMap(){const z=data.filter(x=>x.team===$('team').value&&x.combo===$('map').value);for(let a of $('phase').options)a.disabled=!z.some(x=>x.phase===a.value);if($('phase').selectedOptions[0].disabled)$('phase').value=z[0].phase;changePhase()}
+function changePhase(){let a=sample();$('range').replaceChildren(new Option('All · '+a.length+' game'+(a.length===1?'':'s'),'all'),...a.map(x=>new Option('#'+x.id+' · '+x.patch,x.id)));reset()}
+function sample(){return data.filter(x=>x.team===$('team').value&&x.combo===$('map').value&&x.phase===$('phase').value)}
+function reset(){idx=-1;render()}
+function go(t){tab=t;render()}
+function bar(label,k,n){return '<div class="track"><span>'+label+'</span><div><i style="width:'+pct(k,n)+'"></i></div><b>'+k+'/'+n+' · '+pct(k,n)+'</b></div>'}
+function group(rows){let n=sum(rows,x=>x.n),v=cells.map((_,i)=>sum(rows,x=>x.c[i]));return {n,v,top:v.indexOf(Math.max(...v)),hits:v[idx],lost:sum(rows,x=>x.lost)}}
+function walk(rows){
+ const z=rows.filter(r=>r.team==='Cloud9 GC'&&r.side==='defender'&&r.phase==='P');
+ return unique(z.map(x=>x.combo)).map(name=>{
+ let ys=z.filter(x=>x.combo===name),past=cells.map(()=>0),h=0,c=0,n=0;
+ ys.forEach((y,i)=>{if(i){h+=y.c[past.indexOf(Math.max(...past))];c+=y.c[4];n+=y.n}
+ past=past.map((v,j)=>v+y.c[j])});
+ return [cap(ys[0].map),cap(ys[0].skill),ys.length-1,h,c,n]
+ }).filter(a=>a[2]).sort((a,b)=>a[0].localeCompare(b[0]))
+}
+function render(){
+ for(let b of ['scout','review','proof','replay','impact'])$(b).setAttribute('aria-pressed',tab===b);
+ let a=sample().filter(x=>$('range').value==='all'||x.id===$('range').value),x=a[0],last=a.at(-1),first=group(a.slice(0,-1)),all=group(a);
+ if(idx<0)idx=all.top;
+ let cell=cells[idx],k=all.v[idx],n=all.n,has=k>0,own=['Cloud9 GC','Cloud9'].includes(x.team),top=all.v[all.top],many=a.length>1,latest=last.c[idx],outside=data.filter(y=>y.team!==x.team&&y.combo===x.combo&&y.phase===x.phase&&a.some(r=>r.id===y.id)),other=group(outside),phase=$('phase').selectedOptions[0].text,main=top===k&&has,change=many&&first.v[first.top]>0&&last.c[first.top]<Math.max(...last.c),focus=change?cells[last.c.indexOf(Math.max(...last.c))]:cell;
+ const tag=own?'Self-scout':'Opponent scout',badge=many? a.length+' games':'Single game',agent=cap(x.agent),key=[x.team,x.combo,x.phase,$('range').value,cell].join('|');
+ const cand=[...a].reverse(),matched=cand.find(y=>y.q[idx][0]&&y.q[idx][1]),pos=matched||cand.find(y=>y.q[idx][0]),neg=matched,alt=matched?cells[matched.q[idx][2]-1]:'';
+ const clip=(r,i)=>r?'#'+r.id+' · R'+r.q[idx][i]+' · '+(i===0?cell:alt):'No verified pair';
+ let paired=group(a.filter(r=>outside.some(y=>y.id===r.id)));
+ let note=all.lost?'Some casts could not be located. Check the footage before drawing a conclusion.':!has?'No verified cast from this sector in the sample. Check another sector or phase.':!many?'One game only. Verify the setup in a second series before changing the game plan.':change?'The lead sector changed from '+cells[first.top]+' to '+focus+' in the latest game. Review both setups before practice.':other.n&&Math.abs(paired.hits/paired.n-other.hits/other.n)<.06?'The opposing sample is similar. Check the footage before treating this as a team-specific tell.':'Check a contrasting round before calling this setup predictable.';
+ if(!matched&&has)note='No verified pair. A missing cast cannot show a different setup. Check footage or expand the sample.';
+ let action=has&&!matched?'Find a game with a confirmed cast elsewhere before assigning a comparison drill.':!has?'Choose a sector with evidence.':own?'Review the trigger and first contact. Test a delayed setup against the usual one.':'Verify the device on video. Rehearse a utility clear before the first player crosses.';
+ let title=!has?'No verified cast in '+cell:!many?'Check '+cell+' on video':change?'Compare '+cells[first.top]+' with '+focus:main?'Review '+cell+' first':'Inspect sector '+cell;
+ let metric=own?'Did first contact occur before the setup was spotted?':'Did the entry player cross without triggering the device?';
+ const count=sum(a,y=>y.casts),located=sum(a,y=>y.located),detail=notes.get(key)||{text:'',yes:false,no:false};
+ current={a,x,cell,k,n,phase,note,action,metric,pos:clip(pos,0),neg:clip(neg,1),detail,other,paired,key,all,matched};
+ $('brief').disabled=tab==='replay';$('eyebrow').textContent=tag+'   /   '+x.side+'   /   '+agent;
+ $('source').innerHTML=(local?'Private local analysis':'Selected GRID examples · Game Changers NA Split 2, 2026')+' &nbsp; / &nbsp; '+esc(x.team)+' · '+esc(cap(x.map))+' · '+esc(cap(x.skill))+' &nbsp; / &nbsp; Patch '+esc(unique(a.map(y=>y.patch)).join(' · '))+' &nbsp; / &nbsp; Cast origin only. Check placement on video.';
+ let compare=(many?bar('Earlier games',first.v[idx],first.n)+bar('Latest game',latest,last.n):bar('This game',k,n))+(other.n?bar('Opponents¹',other.hits,other.n):'');
+ document.querySelector('.tools').style.display=tab==='replay'?'none':'grid';
+ document.querySelector('h1').textContent=tab==='replay'?'Does the earlier pattern travel?':'Which setup needs review?';
+ $('announce').textContent=tab+' · '+cell+' · '+k+' of '+n+' rounds. '+(matched?'Pair available.':'No verified pair.');
+ if(tab==='impact'){
+  $('brief').disabled=true;
+  $('eyebrow').textContent='RETROSPECTIVE TEST   /   78 ADDITIONAL SERIES';
+  document.querySelector('h1').textContent='How many rounds would you open?';
+  document.querySelector('.tools').style.display='none';
+  $('source').textContent='Separate benchmark · NA Split 1, 2026 and 2025 VCT Americas series involving Cloud9. Independent of local uploads and scout filters.';
+  let r=impact[cohort],saved=r.sequential-r.direct;
+  const rate=(a,b)=>(a*100/b).toFixed(1)+'%';
+  const row=(title,k,n,color='')=>`<div class="impactbar"><div class="split"><span>${title}</span><b>${k} / ${n} · ${rate(k,n)}</b></div><div class="rail"><i style="width:${rate(k,n)};${color}"></i></div></div>`;
+  $('view').innerHTML=`<article class="dark"><small>Round selection · simulated review</small>
+    <h2 class="lead">${rate(saved,r.sequential)} fewer openings</h2>
+    <p>Find one round with a cast in the chosen sector and one with a cast elsewhere. Both must be in the same game.</p>
+    <div class="stats"><div>From first round<strong>${r.sequential}</strong>Sequential search</div><div>With CastLens<strong>${r.direct}</strong>Two per eligible case</div></div>
+    <div class="card"><b>${r.pairs} of ${r.samples} cases had a pair.</b><p>${r.abstained} had insufficient evidence and were excluded from the savings calculation. ${r.cold} more had no prior game.</p></div>
+    <p class="under">Round openings are a proxy. Actual coach time and placement accuracy remain unmeasured.</p></article>
+    <article class="panel"><small>Test cohort</small><div class="choice">${[['combined','Both cohorts'],['NA','Game Changers'],['VCT','VCT Americas']].map(([id,n])=>`<button id="${id}" aria-pressed="${cohort===id}">${n}</button>`).join('')}</div>
+    <h2>Which sector to review first?</h2><p class="mut">Coverage on later defensive rounds · one sector per game</p>
+    ${row('All earlier games',r.history,r.rounds)}${row('Most recent game',r.latest,r.rounds,'background:#5468a2')}${row('Other teams',r.peers,r.rounds,'background:#5468a2')}${row('Always center',r.center,r.rounds,'background:#5468a2')}
+    <div class="note">${cohort==='VCT'?'The most recent game covered two more rounds. Check the latest setup.':cohort==='NA'?'Full history covered eight more rounds than the most recent game.':'Full history beat the latest game by just six rounds. The clearest gain is finding the pair.'}</div>
+    <p class="mut">Opening the first two rounds found ${r.firstTwo} pairs. First and last found ${r.ends}. Direct references found ${r.pairs} by construction.</p></article>`;
+  for(const name of ['combined','NA','VCT'])$(name).onclick=()=>{cohort=name;render();$(name).focus({preventScroll:true})};
+  $('announce').textContent='Impact test '+cohort+'. '+r.pairs+' eligible pairs. '+r.direct+' openings versus '+r.sequential;
+  return;
+ }
+
+ if(tab==='replay'){
+  $('source').textContent=local?'Private local summary · Cloud9 GC · all repeated defensive samples':'GRID · Game Changers NA Split 2, 2026 · Cloud9 GC · all repeated defensive samples';
+  $('eyebrow').textContent='HISTORICAL REPLAY   /   ALL REPEATED CLOUD9 GC DEFENSE SAMPLES';
+  let stats=local?walk(data):[['Haven','Trapwire',3,23,6,28],['Lotus','Shear',6,18,24,62],['Pearl','Shear',1,8,1,12],['Summit','Sonic-sensor',2,15,2,22]];
+  let [games,hist,center,den]=[2,3,4,5].map(i=>sum(stats,r=>r[i]));
+  $('view').innerHTML=`<article class="dark"><small>Pre-round · Cloud9 GC · ${games} later games</small><h2 class="lead">One sector per game</h2><p>Rank sectors using only earlier games on the same map with the same ability. Check the next game, then repeat.</p>
+  <div class="card"><small>Earlier leader</small><h2 class="big">${hist} / ${den}</h2>Rounds with a cast from the selected sector</div>
+  <div class="card"><small>Fixed center · B2</small><h2 class="big">${center} / ${den}</h2>Rounds with a cast from the center</div>
+  <p class="under">Exploratory replay. Measures sector coverage, not win rate or time saved.</p></article>
+  <article class="panel"><small>Earlier leader vs fixed center</small><h2>Where does history help?</h2>${stats.map(([map,skill,g,h,c,n])=>`<div class="track"><span>${esc(map)}</span><div><i style="width:${pct(h,n)};background:${h<c?'#ce8132':'#00836a'}"></i></div><b style="width:130px">${h}/${n} vs ${c}/${n}</b></div><div class="mut">${esc(skill)} · ${g} later game(s)</div>`).join('')}
+  <div class="note">${stats.length?stats.some(r=>r[3]<r[4])?'History trails B2 on '+stats.filter(r=>r[3]<r[4]).map(r=>esc(r[0])).join(', ')+'. Check the latest game before committing.':'No map in this sample trails B2. Verify in another event.':'No repeated Cloud9 GC defense samples in this file.'}</div><p class="mut">Bars show earlier-leader coverage. Ties resolve in grid order. This view uses all repeated series, independent of scout filters.</p><button id="return" class="cta" style="margin-top:12px">Back to scout</button></article>`;
+  $('return').onclick=()=>go('scout');return;
+ }
+ if(tab==='scout'){
+ $('view').innerHTML=`<div class="dark"><div class="split"><div><small>Cast origin &nbsp; / &nbsp; ${esc(phase)}</small><h2>${esc(cap(x.map))} · ${esc(cap(x.skill))}</h2></div><span class="pill">${n} rounds</span></div><div id="grid">${cells.map((c,i)=>`<button id="s${c}" data-c="${Math.ceil(4*all.v[i]/n)}" aria-pressed="${idx===i}"><i>${c}</i><b>${pct(all.v[i],n)}</b><span>${all.v[i]} / ${n}</span></button>`).join('')}</div><div class="split mut"><span>Map X → &nbsp; Y ↑ &nbsp; · &nbsp; Abstract sectors</span><span>0% ▪ ▦ ▓ <i aria-hidden="true" style="display:inline-block;width:12px;height:12px;background:var(--lime)"></i> 100%</span></div><div id="heatFoot" class="mut">${count} located casts in ${located} rounds. ${sum(a,y=>y.raw[idx])} casts from ${cell} count as ${k} rounds. Sectors may overlap.</div></div>
+ <div class="panel body"><div class="split"><small>Review priority &nbsp; / &nbsp; ${cell}</small><span class="pill">${badge}</span></div><h2 class="lead">${title}</h2>
+ <p class="desc"><b>${esc(x.team)}</b> cast ${esc(cap(x.skill))} from <b>${cell}</b> in <b>${k} of ${n}</b> eligible ${x.side} rounds (${pct(k,n)}).</p>
+ <div>${compare}</div><div class="mut">${other.n?'¹ Matched games only · same side and ability. Selected team '+paired.hits+'/'+paired.n+'.':'Eligible rounds include rounds without a located cast.'}</div>
+ <div class="note">${note}</div><div class="bottom split"><p class="mut">${pos?'Watch '+clip(pos,0):'Choose another sector'}</p><button class="cta" id="openReview">${matched?"Review pair →":"Check evidence →"}</button></div></div>`;
+ cells.forEach((c,i)=>$('s'+c).onclick=()=>{idx=i;render();$('s'+c).focus({preventScroll:true})});$('openReview').onclick=()=>go('review')
+ }else if(tab==='review'){
+ $('view').innerHTML=`<article class="dark"><small>Video queue &nbsp; / &nbsp; ${cell} · ${esc(phase)}</small><h2 class="lead">${matched?'Compare two cast origins':'No verified pair'}</h2><p class="under">${matched?'Both references come from the same game and side. Pull the footage to verify placement.':'One origin cannot establish a contrasting setup. Never infer a location from missing data.'}</p>
+ <div class="card"><small>01 &nbsp; / &nbsp; Cast from ${cell}</small><h2>${clip(pos,0)}</h2><p>Where did the device end up? Check what the entry player could see.</p></div>
+ <div class="card"><small>02 &nbsp; / &nbsp; ${matched?'Cast from '+alt+' · none from '+cell:'Different origin needed'}</small><h2>${clip(neg,1)}</h2><p>${matched?'Did a different origin still protect the same lane? Check before changing the entry route.':'No clean round showed another origin without a '+cell+' cast.'}</p></div><div class="under">Round references only. No video is bundled.</div></article>
+ <article class="panel"><small>Practice plan &nbsp; / &nbsp; ${esc(cap(x.skill))}</small><h2>${!matched?'Collect more evidence':own?'Vary the timing':'Test the clear'}</h2><p>${action}</p><div class="note">${matched?'Five trials per setup. <b>'+metric+'</b>':'Comparison drill withheld until a verified pair is available.'}</div>
+ <label class="check"><input type=checkbox id="yes" ${pos?'':'disabled'}>I reviewed the matching round</label><label class="check"><input type=checkbox id="no" ${neg?'':'disabled'}>I reviewed the contrasting round</label><label for="notes">Coach notes · this tab only</label><textarea id="notes" maxlength="900" placeholder="What did the footage confirm? Add your drill outcome here."></textarea><div class="split bottom"><span class="mut">Check marks require human review.</span><button id="preview" class="cta">Build brief →</button></div></article>`;
+ $('notes').value=detail.text;$('yes').checked=detail.yes;$('no').checked=detail.no;
+ for(let e of ['yes','no','notes'])$(e).oninput=()=>{Object.assign(detail,{text:$('notes').value,yes:$('yes').checked,no:$('no').checked});notes.set(key,detail)};$('preview').onclick=brief;
+ }else{
+ $('view').innerHTML=`<article class="panel"><small>Game by game &nbsp; / &nbsp; ${cell}</small><h2>Does the pattern repeat?</h2><p class="mut">Round share by series ID · patch</p>${a.map(y=>bar('#'+y.id+' · '+esc(y.patch),y.c[idx],y.n)).join('')}<div class="note">${many?'Earlier leader '+cells[first.top]+' appeared in '+first.v[first.top]+'/'+first.n+' rounds. It appeared in '+last.c[first.top]+'/'+last.n+' in the latest game.':'One game cannot show repeatability.'}</div><p class="mut">Retrospective check. A patch change or different opposition could affect the comparison.</p></article>
+ <article class="dark"><small>Counting audit &nbsp; / &nbsp; ${esc(phase)}</small><h2 class="lead">${k} rounds from ${cell}</h2><div class="card"><b>${n} eligible rounds</b><p>All rounds on the selected side with ${esc(agent)} on the roster, including ${n-located} without a located cast in this phase.</p></div><div class="card"><b>${count} located casts across all sectors</b><p>Repeat casts in the same sector count once per round. ${all.lost} unmatched or unusable casts across all phases.</p></div><div class="card"><b>Cross-check</b><p>${local?'Local file. Check provenance before use.':'Kotlin and Python agreed on 2,058 summary rows across 87 processed series. Both used the same event extraction.'}</p></div></article>`;
+ }
+}
+function openDialog(title,html){$('title').textContent=title;$('inside').innerHTML=html;$('pop').showModal()}
+function brief(){
+ let {x,cell,k,n,phase,note,action,metric,pos,neg,detail,other,paired,a,all,matched}=current;
+ let txt=['CASTLENS   /   '+x.team+'   /   '+cap(x.map),cap(x.skill)+' · '+x.side+' · '+phase+' · sector '+cell,'',k+' of '+n+' rounds ('+pct(k,n)+') across '+a.length+' game(s).',...a.map(y=>'#'+y.id+'   patch '+y.patch+'   '+y.c[idx]+'/'+y.n),other.n?'Matched opponents   '+other.hits+'/'+other.n+' rounds vs '+paired.hits+'/'+paired.n+' for selected team':'No matched comparison in sample.',note,'','VOD   /   '+(detail.yes?'Reviewed':'Unchecked')+'   '+pos,'Contrast   /   '+(detail.no?'Reviewed':'Unchecked')+'   '+neg,'','DRILL   /   '+action,matched?'Five repetitions per setup. '+metric:'Comparison withheld.','Coach notes   /   '+(detail.text.trim()||'No notes recorded.'),'','Cast origins only. Confirm device locations on video.',all.lost+' unusable or unmatched events across phases.',local?'Private local summary':'GRID · GC NA Split 2, 2026 · Hackathon review only'].join('\n');
+ openDialog('Scouting brief','<pre id="text"></pre><button class="cta" id="download">Download brief ↓</button>');$('text').textContent=txt;
+ $('download').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));link.download='CastLens-'+cell+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+}
+$('brief').onclick=brief;$('closeBtn').onclick=()=>$('pop').close();
+$('importBtn').onclick=()=>{openDialog('Analyze a local summary','<p>Choose the v4 TSV generated by Summarize.kt. The file stays in this browser. Switching datasets clears notes.</p><br><input id="file" type="file" accept=".tsv"><p id="status" role="alert"></p><br><button id="back">Restore selected examples</button>');
+ $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2e6)throw Error('Limit 2 MB');let rows=parse(await f.text());data=rows;local=true;notes.clear();tab="scout";$("mode").textContent='Local file';$('pop').close();setup()}catch{$('status').textContent='Invalid or duplicate summary. Load a valid TSV up to 2 MB.'}};
+ $('back').onclick=()=>{data=parse(embedded);local=false;notes.clear();tab="scout";$('mode').textContent='GRID • GC NA 2026';$('pop').close();setup()}}
+$('team').onchange=changeTeam;$('map').onchange=changeMap;$('range').onchange=reset;$('phase').onchange=changePhase;
+for(let b of ['scout','review','proof','replay','impact'])$(b).onclick=()=>go(b);setup()
+</script></body></html>

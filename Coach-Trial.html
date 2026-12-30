@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>CastLens • Timed coach review</title><style>
+*{box-sizing:border-box}body{margin:4vh auto;max-width:850px;padding:15px;background:#0d2230;color:#f3f9fc;font:17px/1.45 Arial}h1{letter-spacing:-1px}h2{margin:0 0 12px}small{color:#bcfe87;letter-spacing:2px;font:bold 14px monospace}article{background:#f5fafa;color:#153244;padding:25px;border-radius:18px;margin:20px 0}label{display:block;font-weight:bold;margin:15px 0 8px}button,input,select{font:inherit;padding:12px;border-radius:8px;border:1px solid #6b8c94;margin:5px 0;max-width:100%}input,select{display:block;width:100%}button{font-weight:700;cursor:pointer;background:#bdf881;border-color:#456e2c;color:#14352b}button:disabled{opacity:.45;cursor:default}section{display:flex;gap:12px;flex-wrap:wrap}output{font:700 24px monospace}footer{color:#bad3dd}#task{white-space:pre-wrap;overflow-wrap:anywhere}.tag{background:#e1ebed;padding:14px;border-radius:10px}[hidden]{display:none}
+</style>
+<small>CASTLENS &nbsp; / &nbsp; PRIVATE FIELD TEST</small><h1>Can you verify two different setups?</h1>
+<p>Use licensed match footage. Find the first round showing a cast in the assigned sector and a different round showing a cast elsewhere without one in that sector. Confirm actual placement separately. Record uncertainty if the footage is inconclusive.</p>
+<article id="setup"><h2>Facilitator setup</h2>Choose two unseen matches of similar difficulty. Keep the verified answers separate. Give both reviewers the same sector key. Use anonymous task labels only.
+<form id="begin"><label for="a">Task A · game code, map, team, side, phase, ability and sector</label><input id="a" required maxlength="180"><label for="b">Task B · different match, same task format</label><input id="b" required maxlength="180">
+<label for="role">Reviewer experience</label><select id="role"><option>Coach</option><option>Analyst</option><option>Player</option><option>Other</option><option>Automated test</option></select>
+<label for="order">Assignment</label><select id="order"><option value="0">Randomize</option><option value="1">Manual A, CastLens B</option><option value="2">CastLens A, manual B</option><option value="3">Manual B, CastLens A</option><option value="4">CastLens B, manual A</option></select>
+<button>Prepare trial</button></form></article>
+<article id="trial" hidden><h2 id="step"></h2><div class="tag" id="task"></div><p id="help"></p><output id="timer">0.0 s</output>
+<section><button id="start">Start timed review</button><button id="opened" disabled>Round opened · 0</button><button id="first" disabled>Mark first candidate</button></section>
+<form id="result" hidden>
+<label for="decision">Evidence decision</label><select id="decision"><option value="">Choose an outcome</option><option>Pair located</option><option>No verified pair</option><option>Inconclusive</option></select>
+<label for="r1">Matching round number if known</label><input id="r1" type=number min=1 max=999>
+<label for="r2">Contrasting round number if known</label><input id="r2" type=number min=1 max=999>
+<label for="verdict">What did the footage show about device placement?</label><input id="verdict" required maxlength=240>
+<label for="drill">What would you rehearse, if anything?</label><input id="drill" required maxlength=240>
+<button>Lock decision and stop timer</button><p id="error" role=alert></p></form></article>
+<article hidden id="done"><h2>Two decisions saved in this tab</h2><p>Download the observations for independent scoring against the separate answer key. A faster review can still be wrong.</p><button id="save">Download trial JSON</button></article>
+<footer>No network calls or automatic uploads. This timer includes time spent watching footage in another window. Refreshing clears the trial. A recorded decision is not an independent accuracy check.</footer>
+<script>
+const $=id=>document.getElementById(id);let trials,records=[],order,clock,first,opened,interval,who;
+function prepare(){
+ const [id,mode]=trials[records.length];$('trial').hidden=false;$('step').textContent='Task '+(records.length+1)+' of 2 · '+mode;
+ $('task').textContent='Start to reveal the assignment.';$('help').textContent=(mode==='Manual'?'Use the footage and sector key only.':'Use CastLens and the footage.')+' Count each round you open. Mark the first candidate once.';
+ $('timer').textContent='0.0 s';$('start').disabled=false;$('result').hidden=true;$('result').reset();$('opened').textContent='Round opened · 0';$('error').textContent='';
+}
+$('begin').onsubmit=e=>{e.preventDefault();let a=$('a').value.trim(),b=$('b').value.trim();if(!a||!b||a===b)return alert('Provide two different task descriptions.');who=$('role').value;order=+$('order').value||1+Math.floor(Math.random()*4);trials=[[a,'Manual'],[b,'CastLens']];if(order%2===0){trials[0][1]='CastLens';trials[1][1]='Manual'}if(order>2)trials.reverse();$('setup').hidden=true;prepare()};
+const elapsed=()=>Math.round(performance.now()-clock);
+$('start').onclick=()=>{clock=performance.now();first=null;opened=0;$('start').disabled=true;$('first').disabled=$('opened').disabled=false;$('result').hidden=false;$('task').textContent=trials[records.length][0];interval=setInterval(()=>$('timer').textContent=(elapsed()/1000).toFixed(1)+' s',100)};
+$('opened').onclick=()=>{$('opened').textContent='Round opened · '+(++opened)};
+$('first').onclick=()=>{if(!opened)return;first=elapsed();$('first').disabled=true};
+$('result').onsubmit=e=>{e.preventDefault();const d=$('decision').value,m=+$('r1').value||null,n=+$('r2').value||null;
+ if(!d||!opened||(d==='Pair located'&&(!m||!n||m===n||opened<2||first===null))){$('error').textContent='Select a decision and log openings. For a pair, mark the first candidate and supply two different rounds.';return}
+ clearInterval(interval);const [task,mode]=trials[records.length];records.push({task,mode,opened,first_candidate_ms:first,total_ms:elapsed(),decision:d,match:m,contrast:n,placement:$('verdict').value,drill:$('drill').value});$('opened').disabled=$('first').disabled=true;if(records.length<2)prepare();else{$('trial').hidden=true;$('done').hidden=false}};
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({version:4,role:who,order,accuracy:'unscored',records},null,2)],{type:'application/json'}));link.download='CastLens-observations.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+</script></html>

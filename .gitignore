@@ -1,0 +1,13 @@
+__pycache__/
+*.zst
+*.tsv
+*.webm
+*.mp4
+*.m4a
+*.wav
+.env*
+*.jfr
+*.jar
+*.class
+*.zip
+*.jsonl

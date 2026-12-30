@@ -1,0 +1,41 @@
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{background:#081724;color:#ecf5fa;font:17px/1.5 system-ui;max-width:1080px;margin:auto;padding:4vw}header,section{border-bottom:1px solid #355061;padding:20px 0}h1{font-size:clamp(42px,7vw,76px);line-height:1;margin:18px 0;letter-spacing:-.05em}b,small{color:var(--c,#70edd0)}small{font:bold 14px monospace;letter-spacing:.08em}p{color:#b7cedd}button,input,select,textarea{padding:12px;border-radius:8px;border:1px solid #496375;background:#12293e;color:inherit;font:inherit;max-width:100%;margin:4px 0}button{cursor:pointer}button:hover,button.on{background:var(--c,#70edd0);color:#081724}button:disabled{opacity:.44;cursor:default}article{background:#102538;padding:18px;border-radius:15px;margin:14px 0}summary{cursor:pointer}textarea{width:100%;font:15px/1.6 monospace}h2{margin:8px 0}#msg{color:#ffc985}label{display:inline-block;margin-right:16px}footer{margin-top:30px;color:#aabfce;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<style>body{max-width:1250px;padding:3vw;background:radial-gradient(ellipse at 85% 0,#143554,transparent 58%),#07131f}h1{font-size:clamp(42px,6vw,66px)}article{border:1px solid #28465b}header{border-top:4px solid var(--c,#70edd0)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:740px){.cols{grid-template-columns:1fr}}button{font-weight:600;font-size:15px}button:hover:disabled{background:#12293e;color:white}details{padding:14px 0}summary{color:var(--c,#70edd0)}.bar{display:block;background:#081724;height:6px;margin:6px 0 12px}.bar i{display:block;background:var(--c,#70edd0);height:100%}article{min-width:0}p{margin:8px 0}pre{font-size:14px}button:focus-visible{outline:3px solid white}</style>
+<title>CastLens • Scouting desk</title><header><small>01 / VALORANT + GAME CHANGERS</small><h1>CastLens</h1>Find a repeat setup. Check the exceptions. Plan the next practice.<p id=source></p><button id=save>Export coach brief</button> <button onclick="window.print()">Print</button></header>
+<section><label>Opponent <select id=team></select></label><label>Map <select id=arena></select></label><label>Player <select id=player></select></label><label>Ability <select id=skill></select></label></section>
+<div class=cols><article><small>UTILITY ORIGINS / DEFENSE</small><h2 id=lead></h2><div id=grid style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"></div><p id=plan></p><p>Count each sector once per round. Cast origins can differ from landing locations.</p></article>
+<article><small>OPERATOR / OBSERVED POSSESSION</small><h2 id=op></h2><div id=angles></div><p id=weapon></p><p id=advice></p></article></div>
+<article><small>ROUND EVIDENCE</small><h2 id=focus></h2><pre id=proof></pre><details><summary>All filtered rounds and exceptions</summary><pre id=all></pre></details></article>
+<details><summary>Inspect or replace the observations</summary><p>Paste simple comma-separated rows using the header below. Include every eligible defensive round per player and ability. Use one player per filter, sectors A1–C3 separated by spaces or a dash for no cast. For Operator use one observed setup sector and early (0–19s) or late (20–39s), or two dashes for no possession. Use unique match IDs per map instance. No quoted commas. Practice diagrams use three rows A–C and three columns 1–3.</p><textarea id=raw rows=10></textarea><button id=run>Analyze rows</button> <span id=msg role=alert></span></details>
+<footer>Local analysis • No uploads • Sample opponents and observations are fictional. Positions represent sectors in your own map key.</footer>
+<script>
+const $=id=>document.getElementById(id),cells='A1 A2 A3 B1 B2 B3 C1 C2 C3'.split(' '),header='team,map,player,ability,match,round,casts,operator,window'
+let rows
+$('raw').value=[header,...['A1 A1','A1','B2','A1','-','A1','A1 B2','A1','A1','-','B2','A1'].map((x,i)=>'North,Practice 1,River,Trapwire,M'+(1+Math.floor(i/6))+','+(1+i%6)+','+x+','+(i%3===0?'B1,early':i%4===0?'C3,late':'-,-')),'North,Practice 1,Vale,Smoke,M1,1,A2,-,-','North,Practice 2,River,Trapwire,M3,1,-,-,-','South,Practice 1,Dune,Smoke,M4,1,C1,B1,early'].join('\n')
+const example=$('raw').value
+function load(sample){
+ let seen=new Set(),[h,...v]=$('raw').value.trim().split(/\r?\n/),temp=v.map(r=>r.split(',').map(x=>x.trim()))
+ if(h!==header||!v.length||temp.some(r=>{let k=JSON.stringify([...r.slice(0,5),Number(r[5])]);if(r.length!==9||r.some(x=>!x)||seen.has(k)||!(/^[1-9]\d{0,3}$/.test(r[5]))||r[6]!=='-'&&r[6].split(/ +/).some(x=>!cells.includes(x))||!(r[7]==='-'&&r[8]==='-'||cells.includes(r[7])&&['early','late'].includes(r[8])))return true;seen.add(k)}))return $('msg').textContent='Check header, repeated rounds and sector/window pairs. Previous analysis retained.'
+ rows=temp;$('msg').textContent='';$('source').textContent=sample||$('raw').value.trim()===example?'Synthetic practice data • no real team claims':'Local rows • source unverified';draw(0)
+}
+function draw(reset){
+ let d=rows
+ ;['team','arena','player','skill'].forEach((key,i)=>{let el=$(key);if(i>=reset)el.replaceChildren(...Array.from(new Set(d.map(r=>r[i])),x=>new Option(x,x)));el.onchange=()=>draw(i+1);d=d.filter(r=>r[i]===el.value)})
+ let n=d.length,m=new Set(d.map(r=>r[4])).size,hit=c=>d.filter(r=>r[6].split(/ +/).includes(c)),max=Math.max(...cells.map(c=>hit(c).length)),top=cells.filter(c=>hit(c).length===max),ops=d.filter(r=>r[7]!=='-'),enough=n>=10&&m>=2
+ $('lead').textContent=max?top.join(' / ')+' · '+max+'/'+n+' rounds ('+Math.round(max/n*100)+'%)':'No casts in '+n+' rounds'
+ $('plan').textContent=m+' match(es). '+(!enough?'Small sample. Check more matches.':max/n>.5?'Review '+top[0]+' on video before rehearsing a delayed entry. Confirm the actual utility location.':'No majority sector. Keep multiple routes open.')
+ $('op').textContent=ops.length+'/'+n+' rounds with Operator'
+ $('angles').replaceChildren()
+ function select(label,rs,b){$('focus').textContent=label+' · '+rs.length+' rounds';$('proof').textContent=rs.map(r=>r[4]+' / R'+r[5]).join('    ')||'No observations';for(let x of document.querySelectorAll('#grid button,#angles button'))x.style.outline=x===b?'2px solid white':''}
+ $('grid').replaceChildren(...cells.map(c=>{let b=document.createElement('button');b.textContent=c+' · '+hit(c).length+'/'+n;b.style.background='rgba(28,171,149,'+(.12+.82*hit(c).length/n)+')';b.style.color='white';b.onclick=()=>select('Cast origin '+c,hit(c),b);return b}))
+ $('grid').children[cells.indexOf(top[0])].click()
+ let info=[]
+ for(let w of ['early','late']){let q=ops.filter(r=>r[8]===w);let line=document.createElement('div');line.textContent=(w==='early'?'0–19s':'20–39s')+' · '+q.length+'/'+ops.length+' observed setups ';if(!ops.length)line.textContent='No timed setups'
+ for(let c of new Set(q.map(r=>r[7]))){let rs=q.filter(r=>r[7]===c),b=document.createElement('button');b.textContent=c+' × '+rs.length;b.onclick=()=>select('Operator '+w+' '+c,rs,b);line.append(b);info.push(w+' '+c+' '+rs.length+'/'+ops.length)}
+ if(ops.length)$('angles').append(line)}
+ $('weapon').textContent=info.join(' • ')||'No Operator observations'
+ $('advice').textContent=ops.length<5||new Set(ops.map(r=>r[4])).size<2?'Too few setups to recommend a route.':ops.filter(r=>r[8]==='early').length>ops.length/2?'Early setups dominate. Test a flash before the opening peek.':'Review later holds before rotating.'
+ $('all').textContent=[header,...d.map(r=>r.join(','))].join('\n')
+ $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['CastLens • defense\n'+['source','lead','plan','op','weapon','advice','focus','proof','all'].map(k=>$(k).textContent).join('\n')]));a.download='CastLens.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+}
+$('run').onclick=()=>load(false);load(true)
+</script>
